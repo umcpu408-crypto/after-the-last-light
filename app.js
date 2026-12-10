@@ -61,9 +61,13 @@ $("reply-form").addEventListener("submit", async (e) => {
   if (!activeCapsuleId) return;
   const button = e.submitter; button.disabled = true; button.textContent = "กำลังส่งคำตอบ...";
   try {
-    await api("reply", { id: activeCapsuleId, reply: $("reply").value.trim() });
+    const result = await api("reply", { id: activeCapsuleId, reply: $("reply").value.trim() });
     $("reply-form").classList.add("hidden");
-    setNotice("reply-result", "♡ ส่งคำตอบของคุณแล้ว ข้อความจะเดินทางไปยัง Gmail ของผู้เขียน ขอบคุณที่ส่งต่อความรู้สึกดี ๆ");
+    if (result.delivered) {
+      setNotice("reply-result", "♡ ส่งคำตอบและอีเมลถึงผู้เขียนแล้ว ขอบคุณที่ส่งต่อความรู้สึกดี ๆ");
+    } else {
+      setNotice("reply-result", "บันทึกคำตอบแล้ว แต่ยังส่งอีเมลไม่สำเร็จ: " + (result.warning || "กรุณาตรวจสอบการตั้งค่า Resend"));
+    }
   } catch (err) { setNotice("reply-result", "ส่งคำตอบไม่สำเร็จ: " + err.message); }
   finally { button.disabled = false; button.textContent = "ส่งคำตอบกลับ ↗"; }
 });
