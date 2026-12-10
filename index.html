@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b20">
+  <title>AFTER THE LAST LIGHT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="กลับหน้าหลัก"><span class="brand-mark">✦</span> AFTER THE LAST LIGHT</a>
+    <span class="top-note">A little message across the universe</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">SOMEWHERE, SOMEONE IS LISTENING</p>
+      <h1>แม้แสงสุดท้ายจะลับไป<br><em>ข้อความของคุณยังเดินทางต่อ</em></h1>
+      <p class="hero-copy">ฝากถ้อยคำหนึ่งไว้ในจักรวาล แล้วปล่อยให้มันเดินทางไปพบใครสักคนที่คุณไม่เคยรู้จัก</p>
+      <div class="hero-actions">
+        <button class="button primary" data-go="write">ฝากข้อความของฉัน <span>↗</span></button>
+        <button class="button ghost" data-go="receive">เปิดข้อความจากจักรวาล <span>✧</span></button>
+      </div>
+      <div class="orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-dot">✦</div><div class="orbit-core">✧</div></div>
+    </section>
+    <section class="panel hidden" id="write-panel">
+      <div class="panel-heading"><span class="step">01 / SEND</span><h2>ฝากข้อความไว้ในจักรวาล</h2><p>บางครั้งคำพูดจากคนแปลกหน้า อาจมาถึงในเวลาที่พอดี</p></div>
+      <form id="write-form">
+        <label for="email">อีเมล Gmail ของคุณ <small>ใช้สำหรับรับคำตอบกลับเท่านั้น</small></label>
+        <input id="email" type="email" placeholder="yourname@gmail.com" required maxlength="254">
+        <label for="message">ข้อความที่อยากส่ง <small>อย่าใส่ข้อมูลส่วนตัวหรือข้อมูลลับ</small></label>
+        <textarea id="message" rows="6" minlength="10" maxlength="1200" placeholder="ถึงใครสักคนที่ฉันอาจไม่มีวันได้พบ..." required></textarea>
+        <div class="form-bottom"><span id="count">0 / 1200</span><button class="button primary" type="submit">ส่งข้อความออกไป ✦</button></div>
+        <p class="fine-print">เมื่อส่งข้อความ คุณยินยอมให้ระบบเก็บอีเมลไว้เพื่อส่งคำตอบกลับ โดยจะไม่แสดงอีเมลให้ผู้รับเห็น</p>
+      </form>
+      <div class="notice hidden" id="write-result" role="status"></div>
+    </section>
+    <section class="panel hidden" id="receive-panel">
+      <div class="panel-heading"><span class="step">02 / DISCOVER</span><h2>มีข้อความหนึ่งกำลังรอคุณอยู่</h2><p>กดเปิดเพื่อสุ่มรับข้อความจากใครบางคน</p></div>
+      <button class="button primary wide" id="open-capsule">เปิด Time Capsule ✧</button>
+      <div id="capsule-result" class="capsule hidden"></div>
+      <form id="reply-form" class="hidden">
+        <label for="reply">เขียนข้อความตอบกลับ <small>คำตอบของคุณจะถูกส่งไปยัง Gmail ของผู้เขียน</small></label>
+        <textarea id="reply" rows="5" minlength="2" maxlength="1200" placeholder="ถึงคนที่ส่งข้อความนี้มา..." required></textarea>
+        <button class="button primary wide" type="submit">ส่งคำตอบกลับ ↗</button>
+      </form>
+      <div class="notice hidden" id="reply-result" role="status"></div>
+    </section>
+    <section class="how">
+      <div><span class="step">THE JOURNEY</span><h2>ข้อความเดินทางอย่างไร</h2></div>
+      <div class="journey">
+        <article><b>01</b><span class="journey-icon">✍</span><h3>เขียน</h3><p>ฝากข้อความพร้อม Gmail สำหรับรับคำตอบ</p></article>
+        <article><b>02</b><span class="journey-icon">☄</span><h3>เดินทาง</h3><p>ระบบสุ่มส่งข้อความให้ผู้เข้ามาเปิด</p></article>
+        <article><b>03</b><span class="journey-icon">♡</span><h3>ตอบกลับ</h3><p>ผู้รับเขียนตอบผ่านหน้าเว็บได้ทันที</p></article>
+        <article><b>04</b><span class="journey-icon">✉</span><h3>กลับถึงคุณ</h3><p>คำตอบถูกส่งไปยัง Gmail ของผู้เขียน</p></article>
+      </div>
+    </section>
+  </main>
+  <footer>AFTER THE LAST LIGHT <span>—</span> Somewhere between strangers and stars.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
